@@ -99,8 +99,21 @@ void showRing(LinkedList<Robot>& ring) {
     ring.display();
 }
 
-void splitRing(LinkedList<Robot>&) {
-    cout << "(TODO) implement splitIntoTwo before this works.\n";
+void splitRing(LinkedList<Robot>& ring) {
+    if (ring.empty()) {
+        cout << "Ring is Empty";
+        return;
+    }
+
+    LinkedList<Robot> firstHalf, secondHalf;
+
+    ring.splitIntoTwo(firstHalf, secondHalf);
+
+    cout << "First Half: \n";
+    firstHalf.display();
+    
+    cout << "Second Half: \n";
+    secondHalf.display();
 }
 
 void mergeRings(LinkedList<Robot>&) {

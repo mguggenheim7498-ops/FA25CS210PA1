@@ -96,10 +96,10 @@ public:
             }
             curr = curr -> next;
         } while (curr != head);
-        cout << " (Circular)";
+        cout << " (Circular)\n";
     }
 
-    // TODO: Split into two circular lists
+    // Split into two circular lists
     void splitIntoTwo(LinkedList<T>& first, LinkedList<T>& second) {
         if(head == nullptr || head -> next == head) {
             first.clear();
