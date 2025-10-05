@@ -53,7 +53,7 @@ public:
         head -> data = value;
     }
 
-    // TODO: Remove head node safely
+    // Remove head node safely
     void pop_front() {
         
        Node<T>* oldHead = head;
@@ -63,11 +63,27 @@ public:
        
     }
 
-    // TODO: Advance head and tail one step (rotate)
-    void rotate();
+    // Advance head and tail one step (rotate)
+    void rotate() {
+        tail = tail -> next;
+        head = head -> next;
+    }
 
-    // TODO: Clear all nodes
-    void clear();
+    void clear() {
+        if (head == nullptr) return;
+    
+        Node<T>* curr = head;
+        tail -> next = nullptr;
+    
+        while (curr) {
+            Node<T>* temp = curr->next;
+            delete curr;
+            curr = temp;
+        }
+        head = nullptr;
+        tail = nullptr;
+        count = 0;
+    }
 
     // TODO: Display list once around (stop at head again)
     void display() const;
