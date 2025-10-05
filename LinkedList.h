@@ -31,9 +31,16 @@ public:
     // TODO: Append new node at tail (maintain circular link)
     void append(const T& value) {
 
-        Node<T>* temp;
-        for(int i=0; i )
-
+        Node<T>* newNode = new Node<T>(value);
+        if (empty()) {
+            head = newNode;
+            tail = newNode;
+        } else {
+            tail -> next = newNode;
+            newNode -> next = head;
+            tail = newNode;
+        }
+        count++;
     }
 
     // TODO: Return reference to head’s data
