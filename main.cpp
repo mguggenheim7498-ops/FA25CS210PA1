@@ -18,6 +18,8 @@ struct Robot {
 };
 
 static int nextId = 1;
+static int clocks = 0;
+static int robotCounter = 0;
 static int score  = 0;
 static int quantum = 1;
 
@@ -30,11 +32,29 @@ void addRobot(LinkedList<Robot>& ring) {
     cout << "Battery: "; cin >> battery;
     ring.append(Robot(nextId++, name, battery, quantum));
     score += 2;
+    robotCounter++;
+    cout << "Clock: " << clocks << "\n" << "Robots: " << robotCounter << "\n"
+         << "Score: " << score << "\n";
+
 }
 
-void runOneTurn(LinkedList<Robot>&) {
-    cout << "(TODO) runOneTurn not implemented yet.\n";
+void runOneTurn(LinkedList<Robot>& ring) {
+    cout << ring.front().name << " Did Something Cool. Battery now: "
+         << (--ring.front().battery) << "\n";
+        if (ring.front().battery == 0) {
+            cout << ring.front().name << " is DEAD\n";
+            ring.pop_front();
+            robotCounter--;
+            score += 5;
+        } else {
+            ring.rotate();
+        }
+        clocks++;
+        cout << "Clock: " << clocks << "\n" << "Robots: " << robotCounter << "\n"
+             << "Score: " << score << "\n";
+
 }
+
 
 void runNTurns(LinkedList<Robot>&) {
     cout << "(TODO) runNTurns not implemented yet.\n";

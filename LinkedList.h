@@ -132,7 +132,11 @@ public:
     
 
     // TODO: Merge another circular list into this one
-    void mergeWith(LinkedList<T>& other);
+    void mergeWith(LinkedList<T>& other) {
+
+        
+
+    }
 };
 
 #endif
