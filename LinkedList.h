@@ -86,10 +86,44 @@ public:
     }
 
     // TODO: Display list once around (stop at head again)
-    void display() const;
+    void display() const{
+        Node<T>* curr = head;
+        do {
+            cout << curr -> data << " \n";
+            curr = curr -> next;
+        } while (curr != head)
+    }
 
     // TODO: Split into two circular lists
-    void splitIntoTwo(LinkedList<T>& first, LinkedList<T>& second);
+    void splitIntoTwo(LinkedList<T>& first, LinkedList<T>& second) {
+        if(head == nullptr || head -> next = head) {
+            first.clear();
+            second.clear();
+            if (head != nullptr) {
+                first.append(head -> data);
+                return;
+            }
+        } 
+
+        Node<T>* fast = head;
+        Node<T>* slow = head;
+
+        while (fast -> next != head && fast -> next -> next != head)
+            slow = slow -> next;
+            fast = fast -> next -> next;
+        }
+
+        if (fast -> next -> next == head) {
+            fast = fast -> next;
+        }
+
+        Node<T>* firstHead = head;
+        Node<T>* secondHead = slow -> next;
+
+        first.head = firstHead;
+
+
+    
 
     // TODO: Merge another circular list into this one
     void mergeWith(LinkedList<T>& other);

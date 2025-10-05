@@ -1,5 +1,5 @@
 # Programming Assignment 1 – Robot Relay Ring
-# Author : [Name]
+# Author : [Mark Guggenheim]
 ## Overview
 - Circular Linked List implementation
 - Robot Relay Ring (round-robin scheduler)
@@ -7,9 +7,9 @@
 
 ## What I Implemented
 - [x] Append
-- [ ] Pop front
-- [ ] Rotate
-- [ ] Display
+- [x] Pop front
+- [x] Rotate
+- [x] Display
 - [ ] Split
 - [ ] Merge
 - [ ] Run turns
