@@ -119,9 +119,13 @@ void splitRing(LinkedList<Robot>& ring) {
 void mergeRings(LinkedList<Robot>&) {
     cout << "(TODO) implement mergeWith before this works.\n";
 }
-
-void statsReport(LinkedList<Robot>&) {
-    cout << "(TODO) stats report not implemented yet.\n";
+/*Choose: 8
+Robots remaining: 3
+Average battery: 4
+Total turns taken: 7
+*/
+void statsReport(LinkedList<Robot>& ring) {
+    cout << ring.averageBattery();
 }
 
 // ---------------- Main ----------------
