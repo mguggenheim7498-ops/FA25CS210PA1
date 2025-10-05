@@ -85,13 +85,18 @@ public:
         count = 0;
     }
 
-    // TODO: Display list once around (stop at head again)
+    // Display list once around (stop at head again) 
     void display() const{
         Node<T>* curr = head;
         do {
-            cout << curr -> data << " \n";
+            cout << "[Robot(" << curr -> data.name << ", Battery: "
+            << curr -> data.battery << ")]";
+            if(curr -> next != head) {
+                cout << " -> ";
+            }
             curr = curr -> next;
         } while (curr != head);
+        cout << " (Circular)";
     }
 
     // TODO: Split into two circular lists

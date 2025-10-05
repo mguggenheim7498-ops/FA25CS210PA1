@@ -91,13 +91,12 @@ void runNTurns(LinkedList<Robot>& ring) {
 
 }
 
-void pauseResume(LinkedList<Robot>&) {
+void pauseResume(LinkedList<Robot>& ) {
     cout << "(TODO) pause/resume not implemented yet.\n";
 }
 
-void showRing(LinkedList<Robot>&) {
-    cout << "(TODO) implement display before this works.\n";
-    // Example: ring.display();
+void showRing(LinkedList<Robot>& ring) {
+    ring.display();
 }
 
 void splitRing(LinkedList<Robot>&) {
