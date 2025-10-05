@@ -39,15 +39,21 @@ void addRobot(LinkedList<Robot>& ring) {
 }
 
 void runOneTurn(LinkedList<Robot>& ring) {
+    if (ring.empty()) {
+            cout << "No robots in the ring!\n";
+            return;
+            }
     cout << ring.front().name << " Did Something Cool. Battery now: "
          << (--ring.front().battery) << "\n";
+        if (ring.empty()) {
+            cout << "No robots in the ring!\n";
+            return;
+            }
         if (ring.front().battery == 0) {
             cout << ring.front().name << " is DEAD\n";
             ring.pop_front();
             robotCounter--;
             score += 5;
-        } else {
-            ring.rotate();
         }
         clocks++;
         cout << "Clock: " << clocks << "\n" << "Robots: " << robotCounter << "\n"
@@ -56,8 +62,33 @@ void runOneTurn(LinkedList<Robot>& ring) {
 }
 
 
-void runNTurns(LinkedList<Robot>&) {
-    cout << "(TODO) runNTurns not implemented yet.\n";
+void runNTurns(LinkedList<Robot>& ring) {
+    int n;
+    cout << "Number of Turns: ";
+    cin >> n;
+    if (n <= 0) {
+        cout << "Invalid Input";
+        return;
+    }
+    do {
+        if (ring.empty()) {
+            cout << "No robots in the ring!\n";
+            return;
+            }
+    cout << ring.front().name << " Did Something Cool. Battery now: "
+         << (--ring.front().battery) << "\n";
+        if (ring.front().battery == 0) {
+            cout << ring.front().name << " is DEAD\n";
+            ring.pop_front();
+            robotCounter--;
+            score += 5;
+        }
+        clocks++;
+        cout << "Clock: " << clocks << "\n" << "Robots: " << robotCounter << "\n"
+             << "Score: " << score << "\n";
+            n--;
+    } while(n > 0);
+
 }
 
 void pauseResume(LinkedList<Robot>&) {
