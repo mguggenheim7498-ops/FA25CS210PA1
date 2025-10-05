@@ -91,12 +91,12 @@ public:
         do {
             cout << curr -> data << " \n";
             curr = curr -> next;
-        } while (curr != head)
+        } while (curr != head);
     }
 
     // TODO: Split into two circular lists
     void splitIntoTwo(LinkedList<T>& first, LinkedList<T>& second) {
-        if(head == nullptr || head -> next = head) {
+        if(head == nullptr || head -> next == head) {
             first.clear();
             second.clear();
             if (head != nullptr) {
@@ -108,21 +108,27 @@ public:
         Node<T>* fast = head;
         Node<T>* slow = head;
 
-        while (fast -> next != head && fast -> next -> next != head)
+        while (fast -> next != head && fast -> next -> next != head) {
             slow = slow -> next;
             fast = fast -> next -> next;
         }
 
-        if (fast -> next -> next == head) {
+        if (fast -> next -> next == head) 
             fast = fast -> next;
-        }
+        
 
         Node<T>* firstHead = head;
         Node<T>* secondHead = slow -> next;
 
+        fast -> next = secondHead;
+        slow -> next = firstHead;
+
         first.head = firstHead;
-
-
+        first.tail = slow;
+        second.head = secondHead;
+        second.tail = fast;
+        
+    }
     
 
     // TODO: Merge another circular list into this one

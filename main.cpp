@@ -23,13 +23,13 @@ static int quantum = 1;
 
 // ---------------- Menu Actions ----------------
 void addRobot(LinkedList<Robot>& ring) {
-    cout << "(TODO) implement append before this works.\n";
+    
     // Example call once append is ready:
-    // string name; int battery;
-    // cout << "Robot name: "; cin >> name;
-    // cout << "Battery: "; cin >> battery;
-    // ring.append(Robot(nextId++, name, battery, quantum));
-    // score += 2;
+    string name; int battery;
+    cout << "Robot name: "; cin >> name;
+    cout << "Battery: "; cin >> battery;
+    ring.append(Robot(nextId++, name, battery, quantum));
+    score += 2;
 }
 
 void runOneTurn(LinkedList<Robot>&) {
