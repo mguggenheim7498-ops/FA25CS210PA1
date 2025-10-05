@@ -1,0 +1,3 @@
+/Users/markguggenheim/CS 210/Cmakething/fa25PA1-mguggenheim7498-ops/build/CMakeFiles/FA25PA1.dir
+/Users/markguggenheim/CS 210/Cmakething/fa25PA1-mguggenheim7498-ops/build/CMakeFiles/edit_cache.dir
+/Users/markguggenheim/CS 210/Cmakething/fa25PA1-mguggenheim7498-ops/build/CMakeFiles/rebuild_cache.dir

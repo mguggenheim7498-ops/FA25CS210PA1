@@ -29,7 +29,12 @@ public:
     int size() const { return count; }
 
     // TODO: Append new node at tail (maintain circular link)
-    void append(const T& value);
+    void append(const T& value) {
+
+        Node<T>* temp;
+        for(int i=0; i )
+
+    }
 
     // TODO: Return reference to head’s data
     T& front();

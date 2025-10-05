@@ -3,5 +3,7 @@ project(FA25PA1)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(FA25PA1 main.cpp
-        LinkedList.h)
+add_executable(FA25PA1 main.cpp LinkedList.cpp)
+
+find_package(glfw3 3.3 REQUIRED)
+target_link_libraries(FA25PA1 PRIVATE glfw)
