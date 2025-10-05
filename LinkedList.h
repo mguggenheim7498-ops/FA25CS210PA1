@@ -28,7 +28,7 @@ public:
     bool empty() const { return head == nullptr; }
     int size() const { return count; }
 
-    // TODO: Append new node at tail (maintain circular link)
+    // Append new node at tail (maintain circular link)
     void append(const T& value) {
 
         Node<T>* newNode = new Node<T>(value);
@@ -43,14 +43,25 @@ public:
         count++;
     }
 
-    // TODO: Return reference to head’s data
-    T& front();
+    // Return reference to head’s data
+    T& front() {
+        return head -> data;
+    }
 
-    // TODO: Update head’s data
-    void set_front(const T& value);
+    // Update head’s data
+    void set_front(const T& value) {
+        head -> data = value;
+    }
 
     // TODO: Remove head node safely
-    void pop_front();
+    void pop_front() {
+        
+       Node<T>* oldHead = head;
+       head = head -> next;
+       tail -> next = head;
+       delete oldHead;
+       
+    }
 
     // TODO: Advance head and tail one step (rotate)
     void rotate();
