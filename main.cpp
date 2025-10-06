@@ -91,9 +91,39 @@ void runNTurns(LinkedList<Robot>& ring) {
 
 }
 
-void pauseResume(LinkedList<Robot>& ) {
-    cout << "(TODO) pause/resume not implemented yet.\n";
+void pauseResume(LinkedList<Robot>& ring) {
+    if (ring.empty()) {
+        cout << "Ring is Empty";
+        return;
+    }
+
+    int searchID;
+    cout << "Enter Robot ID You Want to Pause/Resume: ";
+    cin >> searchID;
+
+    Node<Robot>* curr = ring.getHead();
+
+    bool found = false;
+
+    do{
+        if (curr->data.id == searchID) {
+            curr->data.paused = !curr->data.paused;
+            cout << curr->data.name << " is now "
+                 << (curr->data.paused ? "paused.\n" : "resumed.\n");
+            found = true;
+            break;
+        }
+        curr = curr->next;
+    } while (curr != ring.getHead());
+
+    if (!found) {
+        cout << "Robot Id is not currently in the Ring";
+    }
+
+    
 }
+
+
 
 void showRing(LinkedList<Robot>& ring) {
     ring.display();

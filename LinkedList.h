@@ -48,6 +48,11 @@ public:
         return head -> data;
     }
 
+    // Getter pointer head node
+    Node<T>* getHead() const {
+        return head;
+}
+
     // Update head’s data
     void set_front(const T& value) {
         head -> data = value;
