@@ -67,5 +67,38 @@ Score: 18
 ---
 
 ## Entry 3
-(same structure)
+**What I tried:**  
+Creating the mergerings funciton in main
+
+**What broke:**  
+I wasnt able to access the two halved lists in the function and my mergewith function in my header file wasnt working properly
+
+**Why it happened:**  
+I was trying to delete the other list when it still was being pointed at and the lists werent global so i coudnt access them.
+
+**Fix:**  
+Created a local linked list for me to use my mergerings and I created a curr node to traverse other list.
+
+**Proof it works:**  
+Choose: 1
+Robot name: mark
+Battery: 12
+Clock: 0
+Robots: 1
+Score: 2
+
+=== Robot Relay Ring ===
+Robots: 1   Score: 2   Quantum: 1
+1) Add robot
+2) Run 1 turn
+3) Run N turns
+4) Pause/Resume robot
+5) Display ring
+6) Split ring into two
+7) Merge rings
+8) Stats report
+0) Exit
+Choose: 7
+Merged ring:
+[Robot(mark, Battery: 12)] -> [Robot(Bot1, Battery: 5)] -> [Robot(Bot2, Battery: 5)] -> [Robot(Bot3, Battery: 5)] (Circular)
 

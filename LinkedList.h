@@ -136,11 +136,16 @@ public:
     }
     
 
-    // TODO: Merge another circular list into this one
+    // Merge another circular list into this one
     void mergeWith(LinkedList<T>& other) {
 
-        
+         Node<T>* curr = other.head;    
 
+        do {
+            append(curr -> data);        
+            curr = curr -> next;
+        } while (curr != other.head);
+        other.clear();
     }
     // Calculate the average battery of robots
 int averageBattery() const {

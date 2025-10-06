@@ -116,16 +116,30 @@ void splitRing(LinkedList<Robot>& ring) {
     secondHalf.display();
 }
 
-void mergeRings(LinkedList<Robot>&) {
-    cout << "(TODO) implement mergeWith before this works.\n";
+void mergeRings(LinkedList<Robot>& ring) {
+    if (ring.empty()) {
+        cout << "Ring is empty\n";
+        return;
+    }
+
+    // creating temp ring to merge
+    LinkedList<Robot> tempRing;
+    // add test robots
+    tempRing.append(Robot(999, "Bot1", 5, 1));
+    tempRing.append(Robot(999, "Bot2", 5, 1));
+    tempRing.append(Robot(999, "Bot3", 5, 1));
+
+
+    ring.mergeWith(tempRing);
+
+    cout << "Merged ring:\n";
+    ring.display();
 }
-/*Choose: 8
-Robots remaining: 3
-Average battery: 4
-Total turns taken: 7
-*/
+
+
 void statsReport(LinkedList<Robot>& ring) {
-    cout << ring.averageBattery();
+    cout << "Robots remaining: " << robotCounter << "\nAverage battery: "<< ring.averageBattery()
+    << "\nTotal turns taken: " << clocks;
 }
 
 // ---------------- Main ----------------

@@ -10,9 +10,9 @@
 - [x] Pop front
 - [x] Rotate
 - [x] Display
-- [ ] Split
-- [ ] Merge
-- [ ] Run turns
+- [x] Split
+- [x] Merge
+- [x] Run turns
 
 ## How the Circular List Works
 Explain how the circular link (`tail->next == head`) is maintained.
