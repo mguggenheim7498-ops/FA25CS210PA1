@@ -151,24 +151,25 @@ public:
             append(curr -> data);        
             curr = curr -> next;
         } while (curr != other.head);
+        
         other.clear();
     }
     // Calculate the average battery of robots
-int averageBattery() const {
-    if (empty()) 
-    return 0; 
+    int averageBattery() const {
+        if (empty()) 
+        return 0; 
 
-    Node<T>* curr = head;
-    int totalBattery = 0;
-    int robotCount = 0;
+        Node<T>* curr = head;
+        int totalBattery = 0;
+        int robotCount = 0;
 
-    do {
-        totalBattery += curr -> data.battery; 
-        robotCount++;
-        curr = curr->next;
-    } while (curr != head);
+        do {
+            totalBattery += curr -> data.battery; 
+            robotCount++;
+            curr = curr->next;
+        } while (curr != head);
 
-    return (totalBattery) / robotCount; 
+        return (totalBattery) / robotCount; 
 }
 };
 
