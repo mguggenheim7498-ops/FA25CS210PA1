@@ -35,6 +35,7 @@ public:
         if (empty()) {
             head = newNode;
             tail = newNode;
+            newNode->next = newNode;
         } else {
             tail -> next = newNode;
             newNode -> next = head;

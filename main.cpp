@@ -43,6 +43,11 @@ void runOneTurn(LinkedList<Robot>& ring) {
             cout << "No robots in the ring!\n";
             return;
             }
+    if (ring.front().paused) {
+        cout << ring.front().name << " is paused, skipping turn.\n";
+        ring.rotate();
+}
+
     cout << ring.front().name << " Did Something Cool. Battery now: "
          << (--ring.front().battery) << "\n";
         if (ring.empty()) {
@@ -75,14 +80,22 @@ void runNTurns(LinkedList<Robot>& ring) {
             cout << "No robots in the ring!\n";
             return;
             }
+
     cout << ring.front().name << " Did Something Cool. Battery now: "
          << (--ring.front().battery) << "\n";
+
         if (ring.front().battery == 0) {
             cout << ring.front().name << " is DEAD\n";
             ring.pop_front();
             robotCounter--;
             score += 5;
         }
+
+        if (ring.front().paused) {
+            cout << ring.front().name << " is paused, skipping turn.\n";
+            ring.rotate();
+        }
+
         clocks++;
         cout << "Clock: " << clocks << "\n" << "Robots: " << robotCounter << "\n"
              << "Score: " << score << "\n";
